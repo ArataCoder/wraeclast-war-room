@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "retention_days": 7,
+  "snapshots_recorded": {
+    "sc": 2,
+    "hc": 1,
+    "ssf": 1,
+    "hcssf": 1
+  },
+  "last_seen_update": {
+    "sc": "2026-12-18T17:04:58Z",
+    "hc": "2026-12-18T16:48:52Z",
+    "ssf": "2026-12-18T16:43:09Z",
+    "hcssf": "2026-12-18T16:52:27Z"
+  },
+  "events": [
+    {
+      "id": "sc:4:capture:2026-12-18T17:03:31Z:Karui->Maraketh",
+      "league": "sc",
+      "observed_at": "2026-12-18T17:04:58Z",
+      "captured": "2026-12-18T17:03:31Z",
+      "index": 4,
+      "block_x": 8,
+      "block_y": 4,
+      "type": "capture",
+      "prev_faction": "Karui",
+      "faction": "Maraketh",
+      "prev_account": "Wynaut#9461",
+      "account": "南南南南#4854",
+      "prev_strength": 0,
+      "relative_strength": 0.999395,
+      "commanders": 0
+    }
+  ]
+}

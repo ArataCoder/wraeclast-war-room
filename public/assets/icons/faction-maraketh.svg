@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="mk-teal" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#87C5C8" />
+      <stop offset="52%" stop-color="#5D9B9E" />
+      <stop offset="100%" stop-color="#2D575C" />
+    </linearGradient>
+    <linearGradient id="mk-bg" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141C21" />
+      <stop offset="100%" stop-color="#0B0E13" />
+    </linearGradient>
+  </defs>
+  <path d="M16 2.2L28.2 16L16 29.8L3.8 16L16 2.2Z" fill="url(#mk-bg)" stroke="url(#mk-teal)" stroke-width="1.85" stroke-linejoin="round" />
+  <path d="M16 5L25.5 16L16 27L6.5 16L16 5Z" stroke="#2D5559" stroke-width="0.85" />
+  <path d="M9.8 19.8C11.6 22.6 16 24.2 20.2 22.1C16.8 22.3 13.8 20.4 12.8 17.3" stroke="url(#mk-teal)" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M22.2 19.8C20.4 22.6 16 24.2 11.8 22.1C15.2 22.3 18.2 20.4 19.2 17.3" stroke="url(#mk-teal)" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M16 7.6L17.8 12.3L22.5 14.2L17.8 16L16 20.7L14.2 16L9.5 14.2L14.2 12.3L16 7.6Z" fill="url(#mk-teal)" />
+  <circle cx="16" cy="14.2" r="2" fill="#0B0E13" stroke="#9DD5D8" stroke-width="0.95" />
+</svg>

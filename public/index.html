@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive tactical war map and live dataset tracker for Path of Exile 2 (Conquerors of Wraeclast) endgame castles."
+    />
+    <title>Wraeclast War Room — Path of Exile 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&subset=latin,cyrillic&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="war-table" id="war-table" data-legend-collapsed="false">
+      <canvas
+        id="war-canvas"
+        tabindex="0"
+        role="img"
+        aria-label="Interactive Wraeclast Castle War Map"
+      ></canvas>
+
+      <!-- Slim Obsidian Codex Top Bar -->
+      <header class="top-bar" id="top-bar">
+        <div class="brand-group">
+          <img
+            class="brand-crest-img"
+            src="./assets/poe2/poe2-crest.webp"
+            alt=""
+            aria-hidden="true"
+            width="42"
+            height="31"
+          />
+          <div class="brand-text">
+            <h1 class="brand-title" id="brand-title">Wraeclast War Room</h1>
+            <p class="brand-subtitle" id="brand-subtitle">Path of Exile 2 · Conquerors of Wraeclast</p>
+          </div>
+        </div>
+
+        <!-- 4-League Switcher with counts & 2px 3-faction balance micro-bars -->
+        <nav class="league-switcher" id="league-switcher" aria-label="League selection">
+          <button type="button" class="league-btn" data-league="sc" aria-pressed="true" title="Conquerors of Wraeclast">
+            <span class="league-btn-row"><span>SC</span><span class="league-btn-count mono" data-league-count="sc">99</span></span>
+            <span class="league-microbar" data-league-bar="sc" aria-hidden="true">
+              <span class="micro-seg" data-faction="Ezomyte" style="width: 42.4%"></span>
+              <span class="micro-seg" data-faction="Maraketh" style="width: 38.4%"></span>
+              <span class="micro-seg" data-faction="Karui" style="width: 19.2%"></span>
+            </span>
+          </button>
+          <button type="button" class="league-btn" data-league="hc" aria-pressed="false" title="HC Conquerors of Wraeclast">
+            <span class="league-btn-row"><span>HC</span><span class="league-btn-count mono" data-league-count="hc">61</span></span>
+            <span class="league-microbar" data-league-bar="hc" aria-hidden="true">
+              <span class="micro-seg" data-faction="Ezomyte" style="width: 34.4%"></span>
+              <span class="micro-seg" data-faction="Maraketh" style="width: 11.5%"></span>
+              <span class="micro-seg" data-faction="Karui" style="width: 54.1%"></span>
+            </span>
+          </button>
+          <button type="button" class="league-btn" data-league="ssf" aria-pressed="false" title="SSF Conquerors of Wraeclast">
+            <span class="league-btn-row"><span>SSF</span><span class="league-btn-count mono" data-league-count="ssf">87</span></span>
+            <span class="league-microbar" data-league-bar="ssf" aria-hidden="true">
+              <span class="micro-seg" data-faction="Ezomyte" style="width: 46%"></span>
+              <span class="micro-seg" data-faction="Maraketh" style="width: 33.3%"></span>
+              <span class="micro-seg" data-faction="Karui" style="width: 20.7%"></span>
+            </span>
+          </button>
+          <button type="button" class="league-btn" data-league="hcssf" aria-pressed="false" title="HC SSF Conquerors of Wraeclast">
+            <span class="league-btn-row"><span>HC SSF</span><span class="league-btn-count mono" data-league-count="hcssf">28</span></span>
+            <span class="league-microbar" data-league-bar="hcssf" aria-hidden="true">
+              <span class="micro-seg" data-faction="Ezomyte" style="width: 39.3%"></span>
+              <span class="micro-seg" data-faction="Maraketh" style="width: 14.3%"></span>
+              <span class="micro-seg" data-faction="Karui" style="width: 46.4%"></span>
+            </span>
+          </button>
+        </nav>
+
+        <div class="territory-group" id="territory-group">
+          <div class="territory-bar" id="territory-bar" role="group" aria-label="Faction territory share">
+            <button type="button" class="territory-segment" data-faction="Ezomyte" aria-label="Isolate Ezomyte"></button>
+            <button type="button" class="territory-segment" data-faction="Maraketh" aria-label="Isolate Maraketh"></button>
+            <button type="button" class="territory-segment" data-faction="Karui" aria-label="Isolate Karui"></button>
+          </div>
+          <div class="territory-legend" id="territory-legend">
+            <button type="button" class="faction-chip" data-faction="Ezomyte" aria-pressed="false">
+              <img class="faction-crest" src="./assets/icons/faction-ezomyte.svg" alt="" aria-hidden="true" width="15" height="15" />
+              <span class="faction-name" data-faction-label="Ezomyte">Ezomyte</span>
+              <span class="faction-count mono" data-faction-count="Ezomyte">0</span>
+            </button>
+            <button type="button" class="faction-chip" data-faction="Maraketh" aria-pressed="false">
+              <img class="faction-crest" src="./assets/icons/faction-maraketh.svg" alt="" aria-hidden="true" width="15" height="15" />
+              <span class="faction-name" data-faction-label="Maraketh">Maraketh</span>
+              <span class="faction-count mono" data-faction-count="Maraketh">0</span>
+            </button>
+            <button type="button" class="faction-chip" data-faction="Karui" aria-pressed="false">
+              <img class="faction-crest" src="./assets/icons/faction-karui.svg" alt="" aria-hidden="true" width="15" height="15" />
+              <span class="faction-name" data-faction-label="Karui">Karui</span>
+              <span class="faction-count mono" data-faction-count="Karui">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="meta-controls">
+          <span class="status-pill" id="source-badge" data-source="live">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="source-badge-text">Live</span>
+          </span>
+          <span class="stale-pill" id="stale-badge" hidden>STALE</span>
+          <span class="update-age mono" id="update-age">—</span>
+          <button type="button" class="hud-btn" id="refresh-btn">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.65" />
+              <polyline points="13.5 2.5 13.5 5.5 10.5 5.5" />
+            </svg>
+            <span id="refresh-btn-text">Refresh</span>
+          </button>
+          <button type="button" class="hud-btn lang-toggle" id="lang-toggle" aria-label="Switch language">RU</button>
+        </div>
+      </header>
+
+      <!-- Floating Left Map Controls -->
+      <div class="map-dock-left" id="map-dock-left">
+        <button type="button" class="map-pill-btn" id="rail-toggle-btn" aria-expanded="false" aria-controls="tactical-rail">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="2.5" y1="4" x2="13.5" y2="4" />
+            <line x1="2.5" y1="8" x2="10.5" y2="8" />
+            <line x1="2.5" y1="12" x2="13.5" y2="12" />
+          </svg>
+          <span id="rail-toggle-text">Ledger</span>
+          <span class="kbd-hint">F</span>
+        </button>
+
+        <button type="button" class="map-pill-btn" id="reset-camera-btn">
+          <span id="reset-camera-text">Reset</span>
+          <span class="kbd-hint">R</span>
+        </button>
+
+        <div class="active-filter-pill" id="active-filter-pill" hidden>
+          <span class="truncate min-w-0" id="active-filter-text"></span>
+          <button type="button" class="filter-clear-btn" id="active-filter-clear" aria-label="Clear filter">&times;</button>
+        </div>
+      </div>
+
+      <!-- Zoom Controls -->
+      <div class="zoom-controls" aria-label="Map zoom controls">
+        <button type="button" class="zoom-btn" id="zoom-in-btn" aria-label="Zoom in">+</button>
+        <button type="button" class="zoom-btn" id="zoom-out-btn" aria-label="Zoom out">&minus;</button>
+      </div>
+
+      <!-- Floating Left War Ledger Rail (Hybrid Option 2 Floating + Option 3 Codex Framing) -->
+      <aside class="tactical-rail codex-panel" id="tactical-rail" data-open="false" aria-label="War Ledger tactical rail">
+        <div class="panel-header">
+          <h2 class="panel-title" id="rail-heading">War Ledger</h2>
+          <button type="button" class="icon-close-btn" id="rail-close-btn" aria-label="Close war ledger">&times;</button>
+        </div>
+
+        <div class="rail-search-wrap">
+          <div class="search-field">
+            <label for="search-input" class="sr-only" id="search-label">Search account or castle index</label>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search account or #index (/)"
+            />
+            <button type="button" class="search-clear" id="search-clear-btn" aria-label="Clear search" hidden>&times;</button>
+          </div>
+        </div>
+
+        <div class="rail-tabs" role="tablist" id="rail-tabs">
+          <button type="button" class="rail-tab" role="tab" data-tab="radar" aria-selected="true" id="tab-radar">Radar</button>
+          <button type="button" class="rail-tab" role="tab" data-tab="sieges" aria-selected="false" id="tab-sieges">Sieges</button>
+          <button type="button" class="rail-tab" role="tab" data-tab="warlords" aria-selected="false" id="tab-warlords">Warlords</button>
+        </div>
+
+        <div class="rail-body" id="rail-body">
+          <div id="radar-controls">
+            <span class="faction-selector-label" id="my-faction-label">My Faction</span>
+            <div class="faction-picker" id="radar-faction-picker" role="group" aria-label="My Faction">
+              <button type="button" class="faction-pick" data-my-faction="Ezomyte" aria-pressed="true">
+                <img class="faction-crest faction-crest-sm" src="./assets/icons/faction-ezomyte.svg" alt="" aria-hidden="true" width="14" height="14" />
+                <span data-pick-label="Ezomyte">Ezomyte</span>
+              </button>
+              <button type="button" class="faction-pick" data-my-faction="Maraketh" aria-pressed="false">
+                <img class="faction-crest faction-crest-sm" src="./assets/icons/faction-maraketh.svg" alt="" aria-hidden="true" width="14" height="14" />
+                <span data-pick-label="Maraketh">Maraketh</span>
+              </button>
+              <button type="button" class="faction-pick" data-my-faction="Karui" aria-pressed="false">
+                <img class="faction-crest faction-crest-sm" src="./assets/icons/faction-karui.svg" alt="" aria-hidden="true" width="14" height="14" />
+                <span data-pick-label="Karui">Karui</span>
+              </button>
+            </div>
+          </div>
+
+          <ul class="tactical-list" id="rail-list"></ul>
+          <div class="empty-state" id="rail-empty" hidden></div>
+        </div>
+      </aside>
+
+      <!-- Compact Collapsible Bottom-Left Map Legend -->
+      <section class="map-legend codex-panel" id="map-legend" data-collapsed="false" aria-label="Map legend">
+        <button
+          type="button"
+          class="legend-toggle-btn"
+          id="legend-toggle-btn"
+          aria-expanded="true"
+          aria-controls="legend-body"
+        >
+          <span class="legend-heading" id="legend-heading">Map Key</span>
+          <span class="legend-chevron" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="legend-body" id="legend-body">
+          <div class="legend-row">
+            <img class="legend-icon" src="./assets/icons/castle-citadel.svg" alt="" aria-hidden="true" width="16" height="16" />
+            <span class="legend-copy">
+              <strong id="legend-size-k">Fortress</strong>
+              <span id="legend-size-v">— &lt;10 / 10–99 / 100+ cmd</span>
+            </span>
+          </div>
+          <div class="legend-row">
+            <img class="legend-icon" src="./assets/icons/siege-breach.svg" alt="" aria-hidden="true" width="16" height="16" />
+            <span class="legend-copy">
+              <strong id="legend-vuln-k">Breached</strong>
+              <span id="legend-vuln-v">— Vulnerable (&lt;15% target)</span>
+            </span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch legend-swatch-frontline" aria-hidden="true"></span>
+            <span class="legend-copy">
+              <strong id="legend-front-k">Frontline</strong>
+              <span id="legend-front-v">— Opposing realm border</span>
+            </span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch legend-swatch-origin" aria-hidden="true"></span>
+            <span class="legend-copy">
+              <strong id="legend-click-k">(0,0) Start</strong>
+              <span id="legend-click-v">— Atlas origin · click castle</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Right Quiet Castle Dossier -->
+      <aside class="castle-dossier codex-panel" id="castle-dossier" data-open="false" aria-label="Castle dossier">
+        <div class="panel-header dossier-header">
+          <div class="dossier-title-group">
+            <img
+              class="dossier-faction-crest"
+              id="dossier-faction-crest"
+              src="./assets/icons/faction-unknown.svg"
+              alt=""
+              aria-hidden="true"
+              width="28"
+              height="28"
+            />
+            <div class="min-w-0">
+              <h2 class="panel-title" id="dossier-title">Castle #0</h2>
+              <div class="dossier-bearing mono truncate" id="dossier-bearing">NE · 0 from Start</div>
+            </div>
+          </div>
+          <div class="dossier-header-actions">
+            <button type="button" class="copy-link-btn" id="dossier-copy-btn">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l2-2a3.2 3.2 0 0 0-4.5-4.5L7.6 3.9" />
+                <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0l-2 2a3.2 3.2 0 0 0 4.5 4.5l1.2-1.2" />
+              </svg>
+              <span id="dossier-copy-text">Copy link</span>
+            </button>
+            <button type="button" class="icon-close-btn" id="dossier-close-btn" aria-label="Close castle dossier">&times;</button>
+          </div>
+        </div>
+
+        <div class="dossier-body" id="dossier-body">
+          <div class="dossier-section">
+            <div class="dossier-badges" id="dossier-badges"></div>
+            <div class="meta-sub mono" id="dossier-coords">(0, 0)</div>
+          </div>
+
+          <div class="dossier-section">
+            <div class="dossier-label" id="dossier-owner-label">Warlord</div>
+            <button type="button" class="owner-link-btn" id="dossier-owner-btn" aria-pressed="false">
+              <span class="owner-name truncate min-w-0" id="dossier-owner-name"></span>
+              <span class="owner-empire-meta mono" id="dossier-owner-empire"></span>
+            </button>
+          </div>
+
+          <div class="dossier-section">
+            <div class="strength-header">
+              <span class="dossier-label" id="dossier-strength-label">Garrison Strength</span>
+              <span class="strength-pct mono" id="dossier-strength-pct">0%</span>
+            </div>
+            <div class="strength-track">
+              <div class="strength-fill" id="dossier-strength-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="dossier-section">
+            <div class="meta-grid">
+              <div>
+                <div class="dossier-label" id="dossier-cmd-label">Commanders</div>
+                <div class="meta-value mono" id="dossier-cmd-val">0</div>
+              </div>
+              <div>
+                <div class="dossier-label" id="dossier-captured-label">Captured</div>
+                <div class="meta-value" id="dossier-captured-rel">—</div>
+                <div class="meta-sub mono" id="dossier-captured-utc">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-section" id="dossier-flags-section" hidden>
+            <div class="dossier-label" id="dossier-flags-label">Flags</div>
+            <div class="flags-list" id="dossier-flags-list"></div>
+          </div>
+
+          <div class="dossier-section">
+            <div class="dossier-label" id="dossier-neighbors-label">Adjacent Castles</div>
+            <div class="neighbors-list" id="dossier-neighbors-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bottom Chronology Scrubber Pill -->
+      <section class="chronology-pill codex-panel" id="chronology-pill" aria-label="Capture chronology">
+        <button type="button" class="chrono-play-btn" id="chrono-play-btn" aria-label="Play or pause chronology">
+          <svg id="chrono-play-icon" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <polygon points="2.5,1.5 10.5,6 2.5,10.5" />
+          </svg>
+        </button>
+
+        <div class="chrono-meta">
+          <span class="chrono-title" id="chrono-title">Latest-capture chronology</span>
+          <span class="chrono-sub" id="chrono-sub">1 snapshot · awaiting flips</span>
+        </div>
+
+        <label for="chrono-slider" class="sr-only" id="chrono-slider-label">Chronology timeline position</label>
+        <input type="range" class="chrono-slider" id="chrono-slider" min="0" max="100" value="100" />
+
+        <div class="chrono-readout">
+          <span class="chrono-date mono" id="chrono-date">—</span>
+          <span class="chrono-count mono" id="chrono-count">0/0</span>
+        </div>
+      </section>
+
+      <!-- Clamped Hover Tooltip -->
+      <div class="map-tooltip codex-panel" id="map-tooltip" data-visible="false" role="status" aria-live="polite">
+        <div class="tooltip-head">
+          <span class="tooltip-title" id="tooltip-id">#0</span>
+          <span class="tooltip-faction" id="tooltip-faction"></span>
+        </div>
+        <div class="tooltip-owner truncate min-w-0" id="tooltip-owner"></div>
+        <div class="tooltip-bearing mono" id="tooltip-bearing"></div>
+        <div class="tooltip-stats mono" id="tooltip-stats"></div>
+      </div>
+
+      <!-- Loading / Error Overlay -->
+      <div class="state-overlay" id="state-overlay" hidden>
+        <div class="state-panel codex-panel">
+          <h2 class="state-heading" id="state-heading">Charting Wraeclast…</h2>
+          <p class="state-copy" id="state-copy">Loading endgame castle positions.</p>
+          <button type="button" class="btn-brass" id="state-retry-btn" hidden>Retry</button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

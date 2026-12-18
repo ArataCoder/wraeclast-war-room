@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="cit-brass" x1="16" y1="2" x2="16" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D28B" />
+      <stop offset="55%" stop-color="#C9A461" />
+      <stop offset="100%" stop-color="#765B2F" />
+    </linearGradient>
+  </defs>
+  <!-- Grand Citadel Gothic Multi-Spired Fortress -->
+  <path d="M16 2.5L18.4 9.5H13.6L16 2.5Z" fill="url(#cit-brass)" />
+  <path d="M7.5 8.5L9.5 13H5.5L7.5 8.5Z" fill="#C9A461" />
+  <path d="M24.5 8.5L26.5 13H22.5L24.5 8.5Z" fill="#C9A461" />
+  <!-- Main Citadel Stone Body & Flanking Towers -->
+  <path d="M5.5 13H9.5V16H12V9.5H20V16H22.5V13H26.5V27.5H5.5V13Z" fill="#1D1915" stroke="url(#cit-brass)" stroke-width="1.5" stroke-linejoin="round" />
+  <!-- Battlements -->
+  <path d="M12 9.5V11.8H14V9.5M18 9.5V11.8H20V9.5" stroke="#F2D28B" stroke-width="1.1" />
+  <!-- Glowing Gothic Arch Portcullis & Lancet Windows -->
+  <path d="M13.5 27.5V21.8C13.5 20.1 14.6 19 16 19C17.4 19 18.5 20.1 18.5 21.8V27.5H13.5Z" fill="#0C0A08" stroke="#C9A461" stroke-width="1.2" />
+  <rect x="15.1" y="13" width="1.8" height="3.6" rx="0.8" fill="#F2D28B" />
+  <rect x="6.8" y="17.5" width="1.4" height="3" rx="0.6" fill="#D4A459" />
+  <rect x="23.8" y="17.5" width="1.4" height="3" rx="0.6" fill="#D4A459" />
+  <line x1="3.5" y1="28.2" x2="28.5" y2="28.2" stroke="url(#cit-brass)" stroke-width="1.6" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,15 @@
+{
+  "name": "wraeclast-war-room",
+  "version": "1.0.0",
+  "description": "Zero-dependency tactical war map and live dataset tracker for Path of Exile 2 (Conquerors of Wraeclast) endgame castles.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "sync": "node scripts/sync-snapshots.mjs",
+    "test": "node --test tests/verify.test.mjs"
+  }
+}

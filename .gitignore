@@ -1,0 +1,17 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+*.tmp.*
+.env
+.env.*
+
+# Node (unused — zero-dependency repo)
+node_modules/
+npm-debug.log*
