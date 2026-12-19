@@ -4,52 +4,52 @@
     "sc": {
       "slug": "sc",
       "name": "Conquerors of Wraeclast",
-      "last_update": "2026-12-19T17:00:05Z",
+      "last_update": "2026-12-19T20:11:47Z",
       "castle_count": 99,
-      "vulnerable_count": 9,
-      "total_commanders": 21802,
+      "vulnerable_count": 7,
+      "total_commanders": 22570,
       "factions": {
         "Ezomyte": 40,
-        "Maraketh": 42,
-        "Karui": 17
+        "Maraketh": 44,
+        "Karui": 15
       }
     },
     "hc": {
       "slug": "hc",
       "name": "HC Conquerors of Wraeclast",
-      "last_update": "2026-12-19T16:54:47Z",
-      "castle_count": 83,
+      "last_update": "2026-12-19T19:53:03Z",
+      "castle_count": 84,
       "vulnerable_count": 8,
-      "total_commanders": 74,
+      "total_commanders": 76,
       "factions": {
         "Karui": 31,
         "Ezomyte": 29,
-        "Maraketh": 23
+        "Maraketh": 24
       }
     },
     "ssf": {
       "slug": "ssf",
       "name": "SSF Conquerors of Wraeclast",
-      "last_update": "2026-12-19T16:58:54Z",
+      "last_update": "2026-12-19T19:54:53Z",
       "castle_count": 97,
       "vulnerable_count": 11,
       "total_commanders": 136,
       "factions": {
-        "Maraketh": 29,
-        "Karui": 26,
-        "Ezomyte": 42
+        "Maraketh": 31,
+        "Karui": 29,
+        "Ezomyte": 37
       }
     },
     "hcssf": {
       "slug": "hcssf",
       "name": "HC SSF Conquerors of Wraeclast",
-      "last_update": "2026-12-19T16:30:59Z",
-      "castle_count": 35,
+      "last_update": "2026-12-19T19:20:11Z",
+      "castle_count": 37,
       "vulnerable_count": 2,
       "total_commanders": 15,
       "factions": {
-        "Maraketh": 6,
-        "Karui": 14,
+        "Maraketh": 7,
+        "Karui": 15,
         "Ezomyte": 15
       }
     }
